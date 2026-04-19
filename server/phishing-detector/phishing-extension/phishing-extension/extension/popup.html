@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phishing Detector</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    width: 300px;
+    font-family: 'Google Sans', Roboto, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    font-size: 13px;
+  }
+
+  /* Header */
+  .header {
+    background: #161b22;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #21262d;
+  }
+  .logo {
+    width: 32px; height: 32px;
+    background: #238636;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .header h1 { font-size: 14px; font-weight: 600; }
+  .header p  { font-size: 11px; color: #7d8590; margin-top: 1px; }
+
+  /* Status bar */
+  .status-bar {
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    border-bottom: 1px solid #21262d;
+  }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+  }
+  .dot-green  { background: #3fb950; }
+  .dot-red    { background: #f85149; }
+  .dot-gray   { background: #484f58; }
+
+  /* Verdict card */
+  .verdict-card {
+    margin: 14px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .verdict-top {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .verdict-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .verdict-info { flex: 1; }
+  .verdict-label {
+    font-size: 16px; font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .verdict-subject {
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+  }
+
+  /* Score bar */
+  .score-bar-wrap {
+    padding: 0 16px 14px;
+  }
+  .score-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 5px;
+    opacity: 0.7;
+  }
+  .score-track {
+    height: 5px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .score-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  /* Verdict colors */
+  .safe    { background: #0d2b12; border: 1px solid #238636; }
+  .safe    .verdict-icon  { background: #238636; }
+  .safe    .verdict-label { color: #3fb950; }
+  .safe    .score-fill    { background: #3fb950; }
+
+  .susp   { background: #2b1f0a; border: 1px solid #9e6a03; }
+  .susp   .verdict-icon  { background: #9e6a03; }
+  .susp   .verdict-label { color: #d29922; }
+  .susp   .score-fill    { background: #d29922; }
+
+  .danger  { background: #2b0d0d; border: 1px solid #6e1c1c; }
+  .danger  .verdict-icon  { background: #da3633; }
+  .danger  .verdict-label { color: #f85149; }
+  .danger  .score-fill    { background: #f85149; }
+
+  .nodata  { background: #161b22; border: 1px solid #21262d; }
+  .nodata  .verdict-icon  { background: #21262d; }
+  .nodata  .verdict-label { color: #7d8590; }
+  .nodata  .score-fill    { background: #484f58; }
+
+  /* Flags section */
+  .section-title {
+    padding: 0 16px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #7d8590;
+    text-transform: uppercase;
+  }
+
+  .flag-list { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .flag-item {
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 6px;
+    padding: 8px 10px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .flag-sev {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .sev-high   { background: rgba(248,81,73,.2);  color: #f85149; }
+  .sev-medium { background: rgba(210,153,34,.2); color: #d29922; }
+  .sev-low    { background: rgba(63,185,80,.2);  color: #3fb950; }
+  .flag-text { font-size: 11px; color: #8b949e; line-height: 1.4; }
+  .flag-name { font-weight: 600; color: #e6edf3; margin-bottom: 1px; }
+
+  .empty-state {
+    padding: 20px 16px;
+    text-align: center;
+    color: #7d8590;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid #21262d;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .rescan-btn {
+    background: #238636;
+    color: white;
+    border: none;
+    padding: 5px 14px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .rescan-btn:hover { background: #2ea043; }
+  .footer-note { font-size: 10px; color: #484f58; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">🛡</div>
+  <div>
+    <h1>Phishing Detector</h1>
+    <p>Gmail email scanner</p>
+  </div>
+</div>
+
+<div class="status-bar" id="status-bar">
+  <div class="dot dot-gray" id="status-dot"></div>
+  <span id="status-text">Checking server…</span>
+</div>
+
+<!-- Verdict card -->
+<div class="verdict-card nodata" id="verdict-card">
+  <div class="verdict-top">
+    <div class="verdict-icon" id="verdict-icon">?</div>
+    <div class="verdict-info">
+      <div class="verdict-label" id="verdict-label">No scan yet</div>
+      <div class="verdict-subject" id="verdict-subject">Open an email in Gmail to scan it</div>
+    </div>
+  </div>
+  <div class="score-bar-wrap">
+    <div class="score-row">
+      <span>Risk Score</span>
+      <span id="score-text">—</span>
+    </div>
+    <div class="score-track">
+      <div class="score-fill" id="score-fill" style="width:0%"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Heuristic flags -->
+<div id="flags-section" style="display:none">
+  <div class="section-title">Flags detected</div>
+  <div class="flag-list" id="flag-list"></div>
+</div>
+
+<div class="empty-state" id="empty-state">
+  Open any email in Gmail<br>and the badge will appear automatically.
+</div>
+
+<div class="footer">
+  <button class="rescan-btn" id="rescan-btn">↺ Rescan</button>
+  <span class="footer-note" id="footer-note">localhost:5000</span>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

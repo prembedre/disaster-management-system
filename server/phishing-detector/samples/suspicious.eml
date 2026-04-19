@@ -1,0 +1,25 @@
+From: "PayPal Support" <security@paypa1-support.com>
+To: victim@example.com
+Subject: Urgent: Your PayPal account has been suspended
+Date: Mon, 17 Mar 2025 09:12:00 +0000
+MIME-Version: 1.0
+Reply-To: noreply@attacker-harvester.ru   <-- Reply-To mismatch (HIGH)
+Return-Path: <bounce@spamrelay.xyz>       <-- Return-Path mismatch (MEDIUM)
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Dear Valued Customer,</p>
+<p>
+  We have detected <b>unusual activity</b> on your PayPal account.
+  Your account has been <b>suspended</b>. You must verify your account
+  <b>immediately</b> to avoid permanent closure.           <-- urgency keywords
+</p>
+<p>
+  Please
+  <a href="http://192.168.1.200/paypal/login">click here</a> <-- IP URL (HIGH)
+  to confirm your identity, or visit:
+  <a href="http://bit.ly/3xYzAbC">http://www.paypal.com/verify</a> <-- mismatch
+</p>
+<p>Failure to act within 24 hours will result in termination.</p>
+<p>Thank you,<br>PayPal Security Team</p>
+</body></html>

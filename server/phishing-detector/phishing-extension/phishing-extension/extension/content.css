@@ -1,0 +1,127 @@
+/* content.css — styles for the badge injected into Gmail */
+
+#phish-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 8px;
+  border-radius: 20px;
+  font-family: 'Google Sans', Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: default;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  animation: phish-slide-in 0.3s ease;
+  letter-spacing: 0.3px;
+}
+
+@keyframes phish-slide-in {
+  from { opacity: 0; transform: translateX(8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Safe ── */
+.phish-safe {
+  background: #e6f4ea;
+  border: 1.5px solid #34a853;
+  color: #137333;
+}
+.phish-safe .phish-icon {
+  background: #34a853;
+  color: white;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+
+/* ── Suspicious ── */
+.phish-suspicious {
+  background: #fef9e7;
+  border: 1.5px solid #f9ab00;
+  color: #b06000;
+}
+.phish-suspicious .phish-icon {
+  background: #f9ab00;
+  color: white;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+
+/* ── Phishing / Danger ── */
+.phish-danger {
+  background: #fce8e6;
+  border: 1.5px solid #d93025;
+  color: #a50e0e;
+}
+.phish-danger .phish-icon {
+  background: #d93025;
+  color: white;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+
+/* ── Scanning ── */
+.phish-scanning {
+  background: #e8f0fe;
+  border: 1.5px solid #4285f4;
+  color: #1a73e8;
+  gap: 8px;
+}
+
+/* ── Offline ── */
+.phish-offline {
+  background: #f1f3f4;
+  border: 1.5px solid #9aa0a6;
+  color: #5f6368;
+}
+.phish-offline .phish-icon {
+  background: #9aa0a6;
+  color: white;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+
+/* ── Shared inner layout ── */
+.phish-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.phish-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.phish-score {
+  font-size: 10px;
+  opacity: 0.7;
+  font-weight: 400;
+}
+.phish-icon {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ── Spinner ── */
+.phish-spinner {
+  width: 14px; height: 14px;
+  border: 2px solid #c5d8fb;
+  border-top-color: #4285f4;
+  border-radius: 50%;
+  animation: phish-spin 0.7s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+@keyframes phish-spin {
+  to { transform: rotate(360deg); }
+}
